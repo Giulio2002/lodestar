@@ -30,7 +30,6 @@ import {
   ValidatorIndex,
   Wei,
   deneb,
-  fulu,
   isBlindedBeaconBlock,
   phase0,
   rewards,
