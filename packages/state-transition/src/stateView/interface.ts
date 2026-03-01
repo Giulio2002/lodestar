@@ -55,8 +55,8 @@ export interface IBeaconStateView {
   getRandaoMix(epoch: Epoch): Bytes32;
 
   // altair
-  previousEpochParticipation: number[];
-  currentEpochParticipation: number[];
+  previousEpochParticipation: Uint8Array;
+  currentEpochParticipation: Uint8Array;
 
   // bellatrix
   latestExecutionPayloadHeader: ExecutionPayloadHeader;

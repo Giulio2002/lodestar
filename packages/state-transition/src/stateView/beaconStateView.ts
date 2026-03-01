@@ -76,8 +76,8 @@ export class BeaconStateView implements IBeaconStateView {
   // altair
   private _currentSyncCommittee: SyncCommittee | null = null;
   private _nextSyncCommittee: SyncCommittee | null = null;
-  private _previousEpochParticipation: number[] | null = null;
-  private _currentEpochParticipation: number[] | null = null;
+  private _previousEpochParticipation: Uint8Array | null = null;
+  private _currentEpochParticipation: Uint8Array | null = null;
   // bellatrix
   private _latestExecutionPayloadHeader: ExecutionPayloadHeader | null = null;
   // this map to latestBlockHash of Gloas too
@@ -162,7 +162,7 @@ export class BeaconStateView implements IBeaconStateView {
     return getRandaoMix(this.cachedState, epoch);
   }
 
-  get previousEpochParticipation(): number[] {
+  get previousEpochParticipation(): Uint8Array {
     if (this.config.getForkSeq(this.cachedState.slot) < ForkSeq.altair) {
       throw new Error("previousEpochParticipation is not available before Altair");
     }
@@ -170,7 +170,7 @@ export class BeaconStateView implements IBeaconStateView {
     if (this._previousEpochParticipation === null) {
       this._previousEpochParticipation = (
         this.cachedState as CachedBeaconStateAltair
-      ).previousEpochParticipation.toValue();
+      ).previousEpochParticipation.serialize();
     }
 
     return this._previousEpochParticipation;
@@ -178,7 +178,7 @@ export class BeaconStateView implements IBeaconStateView {
 
   // altair
 
-  get currentEpochParticipation(): number[] {
+  get currentEpochParticipation(): Uint8Array {
     if (this.config.getForkSeq(this.cachedState.slot) < ForkSeq.altair) {
       throw new Error("currentEpochParticipation is not available before Altair");
     }
@@ -186,7 +186,7 @@ export class BeaconStateView implements IBeaconStateView {
     if (this._currentEpochParticipation === null) {
       this._currentEpochParticipation = (
         this.cachedState as CachedBeaconStateAltair
-      ).currentEpochParticipation.toValue();
+      ).currentEpochParticipation.serialize();
     }
 
     return this._currentEpochParticipation;
