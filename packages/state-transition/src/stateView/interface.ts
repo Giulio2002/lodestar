@@ -57,6 +57,8 @@ export interface IBeaconStateView {
   // altair
   previousEpochParticipation: Uint8Array;
   currentEpochParticipation: Uint8Array;
+  getPreviousEpochParticipation(validatorIndex: ValidatorIndex): number;
+  getCurrentEpochParticipation(validatorIndex: ValidatorIndex): number;
 
   // bellatrix
   latestExecutionPayloadHeader: ExecutionPayloadHeader;
