@@ -11,7 +11,7 @@
   "scripts": {
     "clean": "rm -rf ./packages/*/lib ./packages/*/*.tsbuildinfo",
     "clean:nm": "rm -rf ./packages/*/node_modules ./node_modules",
-    "build": "pnpm -r build",
+    "build": "pnpm -r --filter '!@lodestar/test-utils' build && pnpm --filter '@lodestar/test-utils' build",
     "build:bundle": "pnpm -r build:bundle",
     "build:watch": "pnpm -r --parallel exec pnpm run build:watch",
     "build:ifchanged": "pnpm -r exec -- ../../scripts/build_if_changed.sh",
