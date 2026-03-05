@@ -1,11 +1,9 @@
 import {describe, expect, it, vi} from "vitest";
-import {getEthereumConsensusSpecsTests} from "@lodestar/spec-test-util/downloadTests";
+import {ethereumConsensusSpecsTests} from "@lodestar/spec-test-util/downloadTests";
 import {fetch, fromHex} from "@lodestar/utils";
 import {chainConfig as mainnetChainConfig} from "../../src/chainConfig/configs/mainnet.js";
 import {chainConfig as minimalChainConfig} from "../../src/chainConfig/configs/minimal.js";
 import {ChainConfig} from "../../src/chainConfig/types.js";
-
-const ethereumConsensusSpecsTests = getEthereumConsensusSpecsTests();
 
 // Not e2e, but slow. Run with e2e tests
 
