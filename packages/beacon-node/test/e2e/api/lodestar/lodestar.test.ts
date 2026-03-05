@@ -3,11 +3,11 @@ import {getClient} from "@lodestar/api";
 import {ChainConfig, createBeaconConfig} from "@lodestar/config";
 import {chainConfig as chainConfigDef} from "@lodestar/config/default";
 import {SLOTS_PER_EPOCH} from "@lodestar/params";
+import {LogLevel, TestLoggerOpts, testLogger} from "@lodestar/test-utils";
 import {phase0} from "@lodestar/types";
 import {BeaconNode} from "../../../../src/index.js";
 import {ClockEvent} from "../../../../src/util/clock.js";
 import {waitForEvent} from "../../../utils/events/resolver.js";
-import {LogLevel, TestLoggerOpts, testLogger} from "../../../utils/logger.js";
 import {getDevBeaconNode} from "../../../utils/node/beacon.js";
 
 describe("api / impl / validator", () => {

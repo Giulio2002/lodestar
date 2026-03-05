@@ -6,6 +6,7 @@ import {SignableENR} from "@chainsafe/enr";
 import {createBeaconConfig} from "@lodestar/config";
 import {config} from "@lodestar/config/default";
 import {computeStartSlotAtEpoch} from "@lodestar/state-transition";
+import {generateState, testLogger, zeroProtoBlock} from "@lodestar/test-utils";
 import {ssz} from "@lodestar/types";
 import {GossipHandlers} from "../../../src/network/gossip/index.js";
 import {Network, NetworkInitModules, getReqRespHandlers} from "../../../src/network/index.js";
@@ -13,9 +14,7 @@ import {NetworkOptions, defaultNetworkOptions} from "../../../src/network/option
 import {getMockedBeaconChain} from "../../mocks/mockedBeaconChain.js";
 import {getMockedBeaconDb} from "../../mocks/mockedBeaconDb.js";
 import {memoOnce} from "../../utils/cache.js";
-import {testLogger} from "../../utils/logger.js";
 import {createNetworkModules, onPeerConnect} from "../../utils/network.js";
-import {generateState, zeroProtoBlock} from "../../utils/state.js";
 
 let port = 9000;
 const mu = "/ip4/127.0.0.1/tcp/0";

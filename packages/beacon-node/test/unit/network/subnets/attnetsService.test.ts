@@ -2,6 +2,7 @@ import {MockedObject, afterEach, beforeEach, describe, expect, it, vi} from "vit
 import {createBeaconConfig} from "@lodestar/config";
 import {ATTESTATION_SUBNET_COUNT, ForkName, GENESIS_EPOCH, SLOTS_PER_EPOCH} from "@lodestar/params";
 import {ZERO_HASH, getCurrentSlot} from "@lodestar/state-transition";
+import {testLogger} from "@lodestar/test-utils";
 import {SubnetID} from "@lodestar/types";
 import {bigIntToBytes} from "@lodestar/utils";
 import {Eth2Gossipsub} from "../../../../src/network/gossip/gossipsub.js";
@@ -11,7 +12,6 @@ import {AttnetsService} from "../../../../src/network/subnets/attnetsService.js"
 import {CommitteeSubscription} from "../../../../src/network/subnets/interface.js";
 import {Clock, IClock} from "../../../../src/util/clock.js";
 import {CustodyConfig} from "../../../../src/util/dataColumns.js";
-import {testLogger} from "../../../utils/logger.js";
 
 vi.mock("../../../../src/network/gossip/gossipsub.js");
 

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {pipeline} from "node:stream/promises";
 import {ReadableStream as NodeReadableStream} from "node:stream/web";
+import {fileURLToPath} from "node:url";
 import {promisify} from "node:util";
 import {rimraf} from "rimraf";
 import {fetch, retry} from "@lodestar/utils";
@@ -105,4 +106,28 @@ export async function downloadGenericSpecTests<TestNames extends string>(
   );
 
   fs.writeFileSync(versionFile, specVersion);
+}
+
+// Global variable __dirname no longer available in ES6 modules.
+// Solutions: https://stackoverflow.com/questions/46745014/alternative-for-dirname-in-node-js-when-using-es6-modules
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export function getEthereumConsensusSpecsTests(): DownloadTestsOptions {
+  return {
+    specVersion: "v1.7.0-alpha.2",
+    // Target directory is the host package root: 'packages/*/spec-tests'
+    outputDir: path.join(__dirname, "../../spec-tests"),
+    specTestsRepoUrl: "https://github.com/ethereum/consensus-specs",
+    testsToDownload: ["general", "mainnet", "minimal"],
+  };
+}
+
+export function getBlsSpecTests(): DownloadTestsOptions {
+  return {
+    specVersion: "v0.1.1",
+    // Target directory is the host package root: 'packages/*/spec-tests-bls'
+    outputDir: path.join(__dirname, "../../spec-tests-bls"),
+    specTestsRepoUrl: "https://github.com/ethereum/bls12-381-tests",
+    testsToDownload: ["bls_tests_yaml"],
+  };
 }

@@ -2,6 +2,7 @@ import {Mock, afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, 
 import {toHexString} from "@chainsafe/ssz";
 import {createBeaconConfig, createChainForkConfig, defaultChainConfig} from "@lodestar/config";
 import {SLOTS_PER_EPOCH} from "@lodestar/params";
+import {generateCachedAltairState} from "@lodestar/test-utils";
 import {Epoch, Slot, altair} from "@lodestar/types";
 import {SyncCommitteeErrorCode} from "../../../../src/chain/errors/syncCommitteeError.js";
 import {SeenSyncCommitteeMessages} from "../../../../src/chain/seenCache/index.js";
@@ -9,7 +10,6 @@ import {validateGossipSyncCommittee} from "../../../../src/chain/validation/sync
 import {ZERO_HASH} from "../../../../src/constants/constants.js";
 import {MockedBeaconChain, getMockedBeaconChain} from "../../../mocks/mockedBeaconChain.js";
 import {expectRejectedWithLodestarError} from "../../../utils/errors.js";
-import {generateCachedAltairState} from "../../../utils/state.js";
 
 // https://github.com/ethereum/consensus-specs/blob/v1.1.10/specs/altair/p2p-interface.md
 describe("Sync Committee Signature validation", () => {

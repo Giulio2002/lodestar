@@ -7,6 +7,7 @@ import {
   computeSigningRoot,
   computeStartSlotAtEpoch,
 } from "@lodestar/state-transition";
+import {testLogger} from "@lodestar/test-utils";
 import {Slot, SubnetID, phase0, ssz} from "@lodestar/types";
 import {
   generateTestCachedBeaconStateOnlyValidators,
@@ -23,7 +24,6 @@ import {ShufflingCache} from "../../../src/chain/shufflingCache.js";
 import {ZERO_HASH, ZERO_HASH_HEX} from "../../../src/constants/index.js";
 import {signCached} from "../cache.js";
 import {ClockStatic} from "../clock.js";
-import {testLogger} from "../logger.js";
 
 export type AttestationValidDataOpts = {
   currentSlot?: Slot;

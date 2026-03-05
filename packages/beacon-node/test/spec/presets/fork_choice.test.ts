@@ -22,6 +22,7 @@ import {
   signedBlockToSignedHeader,
   syncPubkeys,
 } from "@lodestar/state-transition";
+import {getConfig, testLogger} from "@lodestar/test-utils";
 import {
   Attestation,
   AttesterSlashing,
@@ -52,8 +53,6 @@ import {computePreFuluKzgCommitmentsInclusionProof} from "../../../src/util/blob
 import {ClockEvent} from "../../../src/util/clock.js";
 import {ClockStopped} from "../../mocks/clock.js";
 import {getMockedBeaconDb} from "../../mocks/mockedBeaconDb.js";
-import {getConfig} from "../../utils/config.js";
-import {testLogger} from "../../utils/logger.js";
 import {assertCorrectProgressiveBalances} from "../config.js";
 import {ethereumConsensusSpecsTests} from "../specTestVersioning.js";
 import {specTestIterator} from "../utils/specTestIterator.js";

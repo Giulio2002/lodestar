@@ -7,8 +7,8 @@ import {
   FAR_FUTURE_EPOCH,
   SLOTS_PER_EPOCH,
 } from "@lodestar/params";
+import {generateCachedElectraState} from "@lodestar/test-utils";
 import {ssz} from "@lodestar/types";
-import {generateCachedElectraState} from "../../../../beacon-node/test/utils/state.js";
 import {processConsolidationRequest} from "../../../src/block/processConsolidationRequest.js";
 import {generateValidators} from "../../utils/validator.js";
 

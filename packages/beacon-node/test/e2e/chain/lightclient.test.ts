@@ -8,9 +8,9 @@ import {LightClientRestTransport} from "@lodestar/light-client/transport";
 import {TimestampFormatCode} from "@lodestar/logger";
 import {EPOCHS_PER_SYNC_COMMITTEE_PERIOD, SLOTS_PER_EPOCH} from "@lodestar/params";
 import {computeStartSlotAtEpoch} from "@lodestar/state-transition";
+import {LogLevel, TestLoggerOpts, testLogger} from "@lodestar/test-utils";
 import {LightClientHeader} from "@lodestar/types";
 import {HeadEventData} from "../../../src/chain/index.js";
-import {LogLevel, TestLoggerOpts, testLogger} from "../../utils/logger.js";
 import {getDevBeaconNode} from "../../utils/node/beacon.js";
 import {getAndInitDevValidators} from "../../utils/node/validator.js";
 

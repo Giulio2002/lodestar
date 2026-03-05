@@ -10,9 +10,9 @@ import {
   beforeProcessEpoch,
 } from "@lodestar/state-transition";
 import * as epochFns from "@lodestar/state-transition/epoch";
+import {getConfig} from "@lodestar/test-utils";
 import {ssz} from "@lodestar/types";
 import {createCachedBeaconStateTest} from "../../utils/cachedBeaconState.js";
-import {getConfig} from "../../utils/config.js";
 import {assertCorrectProgressiveBalances} from "../config.js";
 import {ethereumConsensusSpecsTests} from "../specTestVersioning.js";
 import {expectEqualBeaconState, inputTypeSszTreeViewDU} from "../utils/expectEqualBeaconState.js";

@@ -12,6 +12,7 @@ import {
   SLOTS_PER_EPOCH,
 } from "@lodestar/params";
 import {CachedBeaconStateAllForks, CachedBeaconStateElectra, newFilledArray} from "@lodestar/state-transition";
+import {generateCachedElectraState, generateValidators} from "@lodestar/test-utils";
 import {Attestation, electra, phase0, ssz} from "@lodestar/types";
 import {
   AggregatedAttestationPool,
@@ -26,9 +27,7 @@ import {ZERO_HASH_HEX} from "../../../../src/constants/constants.js";
 import {linspace} from "../../../../src/util/numpy.js";
 import {MockedForkChoice, getMockedForkChoice} from "../../../mocks/mockedBeaconChain.js";
 import {renderBitArray} from "../../../utils/render.js";
-import {generateCachedElectraState} from "../../../utils/state.js";
 import {generateProtoBlock} from "../../../utils/typeGenerator.js";
-import {generateValidators} from "../../../utils/validator.js";
 
 /** Valid signature of random data to prevent BLS errors */
 const validSignature = fromHexString(

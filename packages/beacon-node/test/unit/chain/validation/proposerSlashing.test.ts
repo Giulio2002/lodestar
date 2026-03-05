@@ -1,12 +1,12 @@
 import {afterEach, beforeEach, describe, it, vi} from "vitest";
 import {createBeaconConfig} from "@lodestar/config";
 import {chainConfig as chainConfigDef} from "@lodestar/config/default";
+import {generateCachedState} from "@lodestar/test-utils";
 import {phase0, ssz} from "@lodestar/types";
 import {ProposerSlashingErrorCode} from "../../../../src/chain/errors/proposerSlashingError.js";
 import {validateGossipProposerSlashing} from "../../../../src/chain/validation/proposerSlashing.js";
 import {MockedBeaconChain, getMockedBeaconChain} from "../../../mocks/mockedBeaconChain.js";
 import {expectRejectedWithLodestarError} from "../../../utils/errors.js";
-import {generateCachedState} from "../../../utils/state.js";
 
 describe("validate proposer slashing", () => {
   let chainStub: MockedBeaconChain;

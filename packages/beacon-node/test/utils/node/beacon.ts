@@ -17,6 +17,7 @@ import {
   createPubkeyCache,
   syncPubkeys,
 } from "@lodestar/state-transition";
+import {testLogger} from "@lodestar/test-utils";
 import {phase0, ssz} from "@lodestar/types";
 import {RecursivePartial, isPlainObject} from "@lodestar/utils";
 import {initStateFromDb} from "../../../src/chain/initState.js";
@@ -26,7 +27,6 @@ import {defaultNetworkOptions} from "../../../src/network/options.js";
 import {IBeaconNodeOptions, defaultOptions} from "../../../src/node/options.js";
 import {InteropStateOpts} from "../../../src/node/utils/interop/state.js";
 import {initDevState} from "../../../src/node/utils/state.js";
-import {testLogger} from "../logger.js";
 
 export async function getDevBeaconNode(
   opts: {

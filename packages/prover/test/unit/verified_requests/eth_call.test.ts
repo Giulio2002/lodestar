@@ -1,9 +1,8 @@
 import {describe, expect, it} from "vitest";
 import {createForkConfig} from "@lodestar/config";
 import {NetworkName, networksChainConfig} from "@lodestar/config/networks";
-import {ELTransaction} from "../../../lib/types.js";
 import {VERIFICATION_FAILED_RESPONSE_CODE} from "../../../src/constants.js";
-import {JsonRpcRequest, JsonRpcResponseWithResultPayload} from "../../../src/types.js";
+import {ELTransaction, JsonRpcRequest, JsonRpcResponseWithResultPayload} from "../../../src/types.js";
 import {getVerificationFailedMessage} from "../../../src/utils/json_rpc.js";
 import {eth_call} from "../../../src/verified_requests/eth_call.js";
 import ethCallCase1 from "../../fixtures/mainnet/eth_call.json" with {type: "json"};

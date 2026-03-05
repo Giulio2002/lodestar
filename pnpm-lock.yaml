@@ -391,6 +391,9 @@ importers:
       '@lodestar/spec-test-util':
         specifier: workspace:^
         version: link:../spec-test-util
+      '@lodestar/test-utils':
+        specifier: workspace:^
+        version: link:../test-utils
       '@types/js-yaml':
         specifier: ^4.0.5
         version: 4.0.5
@@ -587,6 +590,10 @@ importers:
       '@lodestar/utils':
         specifier: workspace:^
         version: link:../utils
+    devDependencies:
+      '@lodestar/spec-test-util':
+        specifier: workspace:^
+        version: link:../spec-test-util
 
   packages/db:
     dependencies:
@@ -777,6 +784,9 @@ importers:
 
   packages/params:
     devDependencies:
+      '@lodestar/spec-test-util':
+        specifier: workspace:*
+        version: link:../spec-test-util
       '@types/js-yaml':
         specifier: ^4.0.5
         version: 4.0.5
@@ -999,6 +1009,9 @@ importers:
       '@lodestar/api':
         specifier: workspace:^
         version: link:../api
+      '@lodestar/test-utils':
+        specifier: workspace:^
+        version: link:../test-utils
 
   packages/test-utils:
     dependencies:
@@ -1008,9 +1021,24 @@ importers:
       '@chainsafe/blst':
         specifier: ^2.2.0
         version: 2.2.0
+      '@lodestar/config':
+        specifier: workspace:^
+        version: link:../config
+      '@lodestar/fork-choice':
+        specifier: workspace:^
+        version: link:../fork-choice
+      '@lodestar/logger':
+        specifier: workspace:^
+        version: link:../logger
       '@lodestar/params':
         specifier: workspace:^
         version: link:../params
+      '@lodestar/state-transition':
+        specifier: workspace:^
+        version: link:../state-transition
+      '@lodestar/types':
+        specifier: workspace:^
+        version: link:../types
       '@lodestar/utils':
         specifier: workspace:^
         version: link:../utils

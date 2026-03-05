@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest";
 import {toHexString} from "@chainsafe/ssz";
+import {generateCachedAltairState} from "@lodestar/test-utils";
 import {getStateValidatorIndex} from "../../../../../../src/api/impl/beacon/state/utils.js";
-import {generateCachedAltairState} from "../../../../../utils/state.js";
 
 describe("beacon state api utils", () => {
   describe("getStateValidatorIndex", () => {

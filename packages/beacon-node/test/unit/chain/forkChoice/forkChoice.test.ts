@@ -12,12 +12,11 @@ import {
   getTemporaryBlockHeader,
   processSlots,
 } from "@lodestar/state-transition";
+import {generateState, generateValidators} from "@lodestar/test-utils";
 import {IndexedAttestation, Slot, ValidatorIndex, phase0, ssz} from "@lodestar/types";
 import {ChainEventEmitter, initializeForkChoice} from "../../../../src/chain/index.js";
 import {createCachedBeaconStateTest} from "../../../utils/cachedBeaconState.js";
-import {generateState} from "../../../utils/state.js";
 import {generateSignedBlockAtSlot} from "../../../utils/typeGenerator.js";
-import {generateValidators} from "../../../utils/validator.js";
 
 // We mock this package globally
 vi.unmock("@lodestar/fork-choice");

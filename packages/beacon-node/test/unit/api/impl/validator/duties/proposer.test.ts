@@ -3,6 +3,7 @@ import {routes} from "@lodestar/api";
 import {config} from "@lodestar/config/default";
 import {MAX_EFFECTIVE_BALANCE, SLOTS_PER_EPOCH} from "@lodestar/params";
 import {BeaconStateAllForks} from "@lodestar/state-transition";
+import {generateState, generateValidators, zeroProtoBlock} from "@lodestar/test-utils";
 import {Slot} from "@lodestar/types";
 import {SYNC_TOLERANCE_EPOCHS, getValidatorApi} from "../../../../../../src/api/impl/validator/index.js";
 import {defaultApiOptions} from "../../../../../../src/api/options.js";
@@ -10,8 +11,6 @@ import {FAR_FUTURE_EPOCH} from "../../../../../../src/constants/index.js";
 import {SyncState} from "../../../../../../src/sync/interface.js";
 import {ApiTestModules, getApiTestModules} from "../../../../../utils/api.js";
 import {createCachedBeaconStateTest} from "../../../../../utils/cachedBeaconState.js";
-import {generateState, zeroProtoBlock} from "../../../../../utils/state.js";
-import {generateValidators} from "../../../../../utils/validator.js";
 
 describe("get proposers api impl", () => {
   const currentEpoch = 2;

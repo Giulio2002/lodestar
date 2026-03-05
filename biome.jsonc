@@ -228,15 +228,6 @@
     }
   },
   "overrides": [
-    {
-      "includes": ["**/packages/**/test/**"],
-      "linter": {
-        "rules": {
-          "correctness": { "noPrivateImports": "off" },
-          "style": { "noRestrictedImports": "off" }
-        }
-      }
-    },
     // Code using console output
     {
       "includes": ["**/packages/cli/src/**", "**/packages/test-utils/src/**", "**/packages/flare/src/**"],

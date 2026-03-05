@@ -15,9 +15,10 @@ import {
   createPubkeyCache,
 } from "@lodestar/state-transition";
 import {BeaconState, altair, bellatrix, electra, ssz} from "@lodestar/types";
-import {ZERO_HASH_HEX} from "../../src/constants/constants.js";
 import {getConfig} from "./config.js";
 import {generateValidator, generateValidators} from "./validator.js";
+
+export const ZERO_HASH_HEX = "0x" + "00".repeat(32);
 
 /**
  * Copy of BeaconState, but all fields are marked optional to allow for swapping out variables as needed.

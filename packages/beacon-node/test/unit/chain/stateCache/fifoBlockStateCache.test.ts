@@ -2,8 +2,8 @@ import {beforeEach, describe, expect, it} from "vitest";
 import {toHexString} from "@chainsafe/ssz";
 import {SLOTS_PER_EPOCH} from "@lodestar/params";
 import {CachedBeaconStateAllForks, EpochShuffling} from "@lodestar/state-transition";
+import {generateCachedState} from "@lodestar/test-utils";
 import {FIFOBlockStateCache} from "../../../../src/chain/stateCache/index.js";
-import {generateCachedState} from "../../../utils/state.js";
 
 describe("FIFOBlockStateCache", () => {
   let cache: FIFOBlockStateCache;

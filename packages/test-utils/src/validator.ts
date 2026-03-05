@@ -1,6 +1,7 @@
-import {fromHexString} from "@chainsafe/ssz";
 import {phase0} from "@lodestar/types";
-import {FAR_FUTURE_EPOCH} from "../../src/constants/index.js";
+import {fromHex} from "@lodestar/utils";
+
+export const FAR_FUTURE_EPOCH = Infinity;
 
 /**
  * Generates a single fake validator, for tests purposes only.
@@ -13,7 +14,7 @@ export function generateValidator(opts: Partial<phase0.Validator> = {}): phase0.
   return {
     pubkey:
       opts.pubkey ||
-      fromHexString(
+      fromHex(
         // randomly pregenerated pubkey
         "0x84105a985058fc8740a48bf1ede9d223ef09e8c6b1735ba0a55cf4a9ff2ff92376b778798365e488dab07a652eb04576"
       ),

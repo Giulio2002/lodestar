@@ -12,13 +12,13 @@ import {
   SLOTS_PER_EPOCH,
 } from "@lodestar/params";
 import {computeSigningRoot} from "@lodestar/state-transition";
+import {generateState} from "@lodestar/test-utils";
 import {capella, ssz} from "@lodestar/types";
 import {BlsToExecutionChangeErrorCode} from "../../../../src/chain/errors/blsToExecutionChangeError.js";
 import {validateGossipBlsToExecutionChange} from "../../../../src/chain/validation/blsToExecutionChange.js";
 import {MockedBeaconChain, getMockedBeaconChain} from "../../../mocks/mockedBeaconChain.js";
 import {createCachedBeaconStateTest} from "../../../utils/cachedBeaconState.js";
 import {expectRejectedWithLodestarError} from "../../../utils/errors.js";
-import {generateState} from "../../../utils/state.js";
 
 describe("validate bls to execution change", () => {
   let chainStub: MockedBeaconChain;

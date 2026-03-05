@@ -9,13 +9,13 @@ import {
   computeEpochAtSlot,
   computeSigningRoot,
 } from "@lodestar/state-transition";
+import {generateState} from "@lodestar/test-utils";
 import {phase0, ssz} from "@lodestar/types";
 import {VoluntaryExitErrorCode} from "../../../../src/chain/errors/voluntaryExitError.js";
 import {validateGossipVoluntaryExit} from "../../../../src/chain/validation/voluntaryExit.js";
 import {MockedBeaconChain, getMockedBeaconChain} from "../../../mocks/mockedBeaconChain.js";
 import {createCachedBeaconStateTest} from "../../../utils/cachedBeaconState.js";
 import {expectRejectedWithLodestarError} from "../../../utils/errors.js";
-import {generateState} from "../../../utils/state.js";
 
 describe("validate voluntary exit", () => {
   let chainStub: MockedBeaconChain;

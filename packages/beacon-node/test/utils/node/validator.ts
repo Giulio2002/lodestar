@@ -5,10 +5,10 @@ import {ApiClient, ApiError, ApiResponse, HttpStatusCode} from "@lodestar/api";
 import {BeaconApiMethods} from "@lodestar/api/beacon/server";
 import {LevelDbController} from "@lodestar/db/controller/level";
 import {interopSecretKey} from "@lodestar/state-transition";
+import {TestLoggerOpts, testLogger} from "@lodestar/test-utils";
 import {mapValues} from "@lodestar/utils";
 import {Signer, SignerType, SlashingProtection, Validator, ValidatorProposerConfig} from "@lodestar/validator";
 import {BeaconNode} from "../../../src/index.js";
-import {TestLoggerOpts, testLogger} from "../logger.js";
 
 export async function getAndInitDevValidators({
   node,

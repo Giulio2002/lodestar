@@ -3,6 +3,7 @@ import {beforeEach, describe, expect, it} from "vitest";
 import {PayloadStatus} from "@lodestar/fork-choice";
 import {ForkName} from "@lodestar/params";
 import {signedBlockToSignedHeader} from "@lodestar/state-transition";
+import {testLogger} from "@lodestar/test-utils";
 import {toRootHex} from "@lodestar/utils";
 import {
   BlockInputPreData,
@@ -23,7 +24,6 @@ import {
   generateBlockWithBlobSidecars,
   generateChainOfBlocks,
 } from "../../../utils/blocksAndData.js";
-import {testLogger} from "../../../utils/logger.js";
 
 describe("SeenBlockInputCache", async () => {
   let cache: SeenBlockInput;
